@@ -113,6 +113,7 @@ function navigate() {
   if (sameCategory) { ctx.render(); return; }
   ctx.render(first ? undefined : 'h1');
   window.scrollTo(0, 0);
+  if (native) return; // 안드로이드 WebView는 떠오르는 효과 도중에 글자 일부를 빠뜨리고 그릴 때가 있다.
   root.classList.remove('enter');
   void root.offsetWidth;
   root.classList.add('enter');
