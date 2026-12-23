@@ -62,8 +62,38 @@ export function stats({ store, content }) {
   };
 }
 
+function syncPanel({ cloud }) {
+  if (!cloud) return '';
+  if (cloud.user) {
+    const state = cloud.status === 'syncing' ? '기록을 맞추고 있어요.'
+      : cloud.status === 'error' ? '지금은 연결하지 못했어요. 기록은 이 기기에 안전하게 있어요.'
+        : cloud.lastSync ? '모든 기록이 최신이에요.' : '곧 기록을 맞출게요.';
+    return `
+      <section class="panel">
+        <h2>기기 간 동기화</h2>
+        <p class="panel-note">${esc(cloud.user.email)}<br>${state}</p>
+        <div class="buttons">
+          <button class="secondary" data-act="sync" data-key="sync">지금 맞추기</button>
+          <button class="quiet" data-act="signout">로그아웃</button>
+        </div>
+      </section>`;
+  }
+  return `
+      <section class="panel">
+        <h2>기기 간 동기화</h2>
+        <p class="panel-note">${cloud.sentTo
+    ? `${esc(cloud.sentTo)}으로 로그인 링크를 보냈어요. 이 기기에서 메일을 열어 링크를 눌러 주세요.`
+    : '이메일로 로그인하면 휴대폰과 PC에서 학습 기록이 이어져요. 비밀번호는 필요 없어요.'}</p>
+        <div class="email-row">
+          <input type="email" id="sync-email" autocomplete="email" inputmode="email" placeholder="이메일 주소" aria-label="이메일 주소"
+            value="${esc(document.getElementById('sync-email')?.value ?? '')}">
+          <button class="secondary" data-act="login" data-key="login">${cloud.sentTo ? '다시 받기' : '로그인 링크 받기'}</button>
+        </div>
+      </section>`;
+}
+
 export function settings(ctx) {
-  const { store } = ctx;
+  const { store, cloud } = ctx;
   return {
     title: '설정',
     html: `
@@ -79,9 +109,10 @@ export function settings(ctx) {
             aria-pressed="${n === store.settings.goal}">${n}문장</button>`).join('')}
         </div>
       </section>
+      ${syncPanel(ctx)}
       <section class="panel">
         <h2>학습 기록 백업</h2>
-        <p class="panel-note">학습 기록은 지금 쓰는 브라우저에 저장돼요. 백업 파일을 외장 SSD 등에 보관하면 다른 기기에서도 이어서 할 수 있어요.</p>
+        <p class="panel-note">학습 기록은 지금 쓰는 브라우저에 저장돼요. 백업 파일을 외장 SSD 등에 따로 보관해 둘 수 있어요.</p>
         <div class="buttons">
           <button class="secondary" data-act="export">백업 파일 저장</button>
           <button class="secondary" data-act="import">백업 불러오기</button>
@@ -95,6 +126,31 @@ export function settings(ctx) {
       </section>`,
     on: {
       goal: ({ id }) => { store.setSetting('goal', Number(id)); ctx.render(); },
+      sync: async () => {
+        const p = cloud.sync();
+        ctx.render();
+        if (!(await p)) toast('연결하지 못했어요. 잠시 뒤에 다시 맞춰 주세요.');
+      },
+      signout: async () => {
+        await cloud.sync();
+        await cloud.signOut();
+        ctx.render();
+        toast('로그아웃했어요. 기록은 이 기기에 남아 있어요.');
+      },
+      login: async () => {
+        const input = document.getElementById('sync-email');
+        const email = input.value.trim();
+        if (!email || !input.checkValidity()) { toast('이메일 주소를 확인해 주세요.'); input.focus(); return; }
+        try {
+          await cloud.sendLink(email, location.origin + location.pathname);
+          toast('로그인 링크를 보냈어요. 메일을 확인해 주세요.');
+        } catch (e) {
+          toast(e.status === 429 ? '메일을 너무 자주 요청했어요. 한 시간쯤 뒤에 다시 해 주세요.'
+            : e.code === 'email_address_not_authorized' ? '아직 이 이메일로는 로그인할 수 없어요.'
+              : '메일을 보내지 못했어요. 잠시 뒤에 다시 해 주세요.');
+        }
+        ctx.render();
+      },
       export: () => {
         const url = URL.createObjectURL(new Blob([store.exportText()], { type: 'application/json' }));
         const a = Object.assign(document.createElement('a'), { href: url, download: `한문장씩-백업-${store.today()}.json` });
@@ -127,7 +183,7 @@ export function settings(ctx) {
       reset: async () => {
         const ok = await choose({
           title: '학습 기록을 모두 지울까요?',
-          lead: '즐겨찾기와 복습 일정도 함께 사라지고, 되돌릴 수 없어요.',
+          lead: `즐겨찾기와 복습 일정도 함께 사라지고, 되돌릴 수 없어요.${cloud?.user ? ' 로그인한 다른 기기의 기록도 지워져요.' : ''}`,
           options: [{ value: true, label: '모두 지우기' }],
         });
         if (ok) { store.reset(); ctx.render(); toast('학습 기록을 지웠어요.'); }

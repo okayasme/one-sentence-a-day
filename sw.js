@@ -2,7 +2,7 @@
 const CACHE = 'hanmunjang-v1';
 const FILES = [
   './', 'manifest.webmanifest', 'icons/icon.svg', 'styles/app.css',
-  'src/main.js', 'src/audio.js', 'src/content.js', 'src/dates.js', 'src/session.js', 'src/srs.js',
+  'src/main.js', 'src/audio.js', 'src/cloud.js', 'src/config.js', 'src/content.js', 'src/dates.js', 'src/merge.js', 'src/session.js', 'src/srs.js',
   'src/store.js', 'src/ui.js', 'src/views/browse.js', 'src/views/home.js', 'src/views/shared.js',
   'src/views/stats.js', 'src/views/study.js',
   'data/categories.json', 'data/sentences/daily.json', 'data/sentences/work.json',

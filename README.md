@@ -91,3 +91,11 @@ node tools/sync-audio.mjs
 ```bash
 node --test 'test/*.test.js'
 ```
+
+## 로그인과 동기화 (수파베이스)
+
+- 로그인하지 않아도 모든 기능을 쓸 수 있습니다. 기록은 기기에 먼저 저장되고, 로그인하면 `learning_state` 표와 합쳐집니다.
+- `src/config.js`에는 공개해도 되는 주소와 publishable 키만 둡니다. **secret 키와 데이터베이스 비밀번호는 이 저장소에 넣지 않습니다.**
+- 저장 구조와 접근 규칙: `supabase/schema.sql`. 누구나 문장을 읽을 수 있고, 학습 기록은 본인만 읽고 쓸 수 있습니다.
+- 앱은 `data/`의 문장을 씁니다. `sentences` 표는 나중에 만들 모바일 앱 등을 위한 사본이라, 문장을 고치면 `node tools/seed-sql.mjs`가 출력하는 SQL을 SQL Editor에서 실행해 맞춥니다.
+- 기본 메일 기능은 수파베이스 조직 구성원의 이메일로만, 한 시간에 2통까지 보냅니다. 다른 사람도 로그인하게 하려면 SMTP를 연결하거나 구글 로그인을 추가합니다.

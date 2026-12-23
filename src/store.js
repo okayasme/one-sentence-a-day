@@ -1,5 +1,5 @@
 // 학습 기록 저장소. 문장 콘텐츠(data/)와 완전히 분리되어 있다.
-// 클라우드 동기화를 붙일 때는 load/save를 가진 어댑터만 새로 만들면 된다.
+// 기기 간 동기화는 cloud.js가 state()와 replace()로 처리한다.
 import { addDays, dayKey } from './dates.js';
 import { forceStatus, schedule, statusOf } from './srs.js';
 
@@ -18,7 +18,7 @@ export function localAdapter(storage = globalThis.localStorage) {
   };
 }
 
-const emptyState = () => ({
+export const emptyState = () => ({
   version: 1,
   settings: { goal: 10, level: 1, mode: 'think' },
   progress: {},
@@ -59,23 +59,28 @@ export function parseState(text) {
   return s;
 }
 
-export function createStore(adapter, { now = () => new Date(), onError = () => {} } = {}) {
+export function createStore(adapter, { now = () => new Date(), onError = () => {}, onChange = () => {} } = {}) {
   let state = emptyState();
+  let stored = false; // 읽을 수 있는 기록이 기기에 있는가
   const today = () => dayKey(now());
 
   function read() {
     const text = adapter.load();
+    stored = false;
     if (!text) return emptyState();
     try {
-      return parseState(text);
+      const s = parseState(text);
+      stored = true;
+      return s;
     } catch {
       adapter.keepBroken?.(text); // 읽을 수 없는 기록도 지우지 않고 따로 남긴다.
       return emptyState();
     }
   }
-  function save() {
+  function save(byUser = true) {
     try {
       adapter.save(JSON.stringify(state));
+      if (byUser) onChange();
       return true;
     } catch (e) {
       onError(e);
@@ -86,10 +91,12 @@ export function createStore(adapter, { now = () => new Date(), onError = () => {
 
   /** 하루에 같은 문장은 한 번만 센다. */
   function countToday(prev, t) {
-    if (prev?.last === t) return;
+    if (prev?.last === t) return null;
     const d = day(t);
+    const r = prev && prev.due <= t ? 1 : 0;
     d.n += 1;
-    if (prev && prev.due <= t) d.r += 1;
+    d.r += r;
+    return { t, r };
   }
 
   state = read();
@@ -116,20 +123,20 @@ export function createStore(adapter, { now = () => new Date(), onError = () => {
 
     /** 카드에서 선택을 바꿀 수 있도록, 선택 전 상태를 떠 둔다. */
     snapshot(id) {
-      const t = today();
       const p = state.progress[id];
-      const { n = 0, r = 0 } = state.days[t] ?? {};
-      return { t, p: p && { ...p }, n, r };
+      return { p: p && { ...p }, counted: null };
     },
     rate(id, rating, base) {
       const t = today();
       if (base) {
         if (base.p) state.progress[id] = { ...base.p };
         else delete state.progress[id];
-        if (state.days[base.t]) Object.assign(state.days[base.t], { n: base.n, r: base.r });
+        const d = base.counted && state.days[base.counted.t];
+        if (d) { d.n = Math.max(0, d.n - 1); d.r = Math.max(0, d.r - base.counted.r); }
       }
       const prev = state.progress[id];
-      countToday(prev, t);
+      const counted = countToday(prev, t);
+      if (base) base.counted = counted;
       state.progress[id] = schedule(prev, rating, t);
       save();
     },
@@ -153,6 +160,16 @@ export function createStore(adapter, { now = () => new Date(), onError = () => {
       if (sec <= 0) return;
       day().sec += sec;
       save();
+    },
+
+    /** 동기화용. 기록이 사라졌거나 망가져 새로 시작한 상태라면 isStored는 false다. */
+    state: () => state,
+    isStored: () => stored,
+    replace(fn) {
+      const before = state;
+      state = fn(state);
+      if (!save(false)) { state = before; throw new Error('저장 공간이 부족합니다.'); }
+      stored = true;
     },
 
     exportText: () => JSON.stringify(state, null, 1),
