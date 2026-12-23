@@ -5,6 +5,8 @@
 한국어 문장을 보고 영어를 스스로 떠올려 소리 내어 말하는 연습 앱입니다.
 AI 기능, 서버, 설치할 패키지가 없습니다. 문장은 `data/`에서, 음성은 `audio/`의 녹음 파일에서만 가져옵니다.
 
+웹에서 쓰기: https://okayasme.github.io/one-sentence-a-day/
+
 ## 실행
 
 ```bash
@@ -58,6 +60,8 @@ node tools/sync-audio.mjs
 
 학습 기록은 콘텐츠와 분리되어 브라우저에 저장됩니다. 클라우드 동기화를 붙일 때는
 `store.js`의 `localAdapter`와 같은 형태(`load`, `save`)의 어댑터를 만들면 됩니다.
+
+`main`에 push하면 GitHub Pages로 웹에도 반영됩니다.
 
 ## 테스트
 
