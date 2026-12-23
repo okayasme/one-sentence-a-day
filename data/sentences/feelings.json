@@ -27,17 +27,17 @@
   {"id":"feelings-026","level":1,"ko":"나 괜찮아.","en":"I'm okay.","alt":["I'm fine."],"audio":"audio/feelings-026.mp3","reviewed":false},
   {"id":"feelings-027","level":1,"ko":"정말 고마워.","en":"Thank you so much.","alt":["Thanks a lot."],"audio":"audio/feelings-027.mp3","reviewed":false},
   {"id":"feelings-028","level":1,"ko":"나는 벌레가 싫어.","en":"I hate bugs.","alt":[],"audio":"audio/feelings-028.mp3","reviewed":false},
-  {"id":"feelings-029","level":1,"ko":"놀랐어!","en":"That surprised me!","alt":["I'm so surprised!"],"audio":"audio/feelings-029.mp3","reviewed":false},
+  {"id":"feelings-029","level":1,"ko":"깜짝 놀랐잖아!","en":"You scared me!","alt":["You startled me!"],"audio":"audio/feelings-029.mp3","reviewed":false},
   {"id":"feelings-030","level":1,"ko":"너무 귀여워.","en":"It's so cute.","alt":["That's so cute."],"audio":"audio/feelings-030.mp3","reviewed":false},
   {"id":"feelings-031","level":1,"ko":"나 신나.","en":"I'm excited.","alt":[],"audio":"audio/feelings-031.mp3","reviewed":false},
   {"id":"feelings-032","level":1,"ko":"이건 좀 이상해.","en":"This is a little strange.","alt":["This is kind of weird."],"audio":"audio/feelings-032.mp3","reviewed":false},
-  {"id":"feelings-033","level":1,"ko":"네가 맞아.","en":"You're right.","alt":[],"audio":"audio/feelings-033.mp3","reviewed":false},
+  {"id":"feelings-033","level":1,"ko":"네 말이 맞아.","en":"You're right.","alt":[],"audio":"audio/feelings-033.mp3","reviewed":false},
   {"id":"feelings-034","level":1,"ko":"나는 잘 모르겠어.","en":"I'm not sure.","alt":["I don't really know."],"audio":"audio/feelings-034.mp3","reviewed":false},
   {"id":"feelings-035","level":1,"ko":"네가 자랑스러워.","en":"I'm proud of you.","alt":[],"audio":"audio/feelings-035.mp3","reviewed":false},
   {"id":"feelings-036","level":1,"ko":"그건 불공평해.","en":"That's not fair.","alt":[],"audio":"audio/feelings-036.mp3","reviewed":false},
   {"id":"feelings-037","level":1,"ko":"나 외로워.","en":"I'm lonely.","alt":["I feel lonely."],"audio":"audio/feelings-037.mp3","reviewed":false},
   {"id":"feelings-038","level":2,"ko":"나는 이 색이 더 마음에 들어.","en":"I like this color better.","alt":[],"audio":"audio/feelings-038.mp3","reviewed":false},
-  {"id":"feelings-039","level":2,"ko":"오늘 기분이 별로야.","en":"I'm not in a good mood today.","alt":["I'm not feeling great today."],"audio":"audio/feelings-039.mp3","reviewed":false},
+  {"id":"feelings-039","level":2,"ko":"오늘 기분이 별로야.","en":"I'm not in a good mood today.","alt":["I'm in a bad mood today."],"audio":"audio/feelings-039.mp3","reviewed":false},
   {"id":"feelings-040","level":2,"ko":"너 때문에 웃었어.","en":"You made me laugh.","alt":[],"audio":"audio/feelings-040.mp3","reviewed":false},
   {"id":"feelings-041","level":2,"ko":"나는 공포 영화를 못 봐.","en":"I can't watch horror movies.","alt":[],"audio":"audio/feelings-041.mp3","reviewed":false},
   {"id":"feelings-042","level":2,"ko":"그 말 들으니 기쁘다.","en":"I'm glad to hear that.","alt":["I'm happy to hear that."],"audio":"audio/feelings-042.mp3","reviewed":false},
@@ -123,5 +123,5 @@
   {"id":"feelings-122","level":5,"ko":"불안할수록 천천히 숨을 쉬려고 해.","en":"The more anxious I get, the more I try to breathe slowly.","alt":[],"audio":"audio/feelings-122.mp3","reviewed":false},
   {"id":"feelings-123","level":5,"ko":"그 말을 농담으로 받아들이기는 좀 어려웠어.","en":"It was hard for me to take that as a joke.","alt":[],"audio":"audio/feelings-123.mp3","reviewed":false},
   {"id":"feelings-124","level":5,"ko":"장단점이 있어서 뭐가 더 낫다고 말하기 어려워.","en":"They both have pros and cons, so it's hard to say which is better.","alt":[],"audio":"audio/feelings-124.mp3","reviewed":false},
-  {"id":"feelings-125","level":5,"ko":"잘하고 있는 건지 가끔 의심이 들어.","en":"Sometimes I wonder if I'm doing okay.","alt":[],"audio":"audio/feelings-125.mp3","reviewed":false}
+  {"id":"feelings-125","level":5,"ko":"잘하고 있는 건지 가끔 의심이 들어.","en":"Sometimes I wonder if I'm doing things right.","alt":["Sometimes I wonder if I'm on the right track."],"audio":"audio/feelings-125.mp3","reviewed":false}
 ]

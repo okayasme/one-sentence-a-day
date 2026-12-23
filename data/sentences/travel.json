@@ -32,7 +32,7 @@
   {"id":"travel-031","level":1,"ko":"택시 타자.","en":"Let's take a taxi.","alt":["Let's take a cab."],"audio":"audio/travel-031.mp3","reviewed":false},
   {"id":"travel-032","level":1,"ko":"비행기는 몇 시예요?","en":"What time is the flight?","alt":[],"audio":"audio/travel-032.mp3","reviewed":false},
   {"id":"travel-033","level":1,"ko":"이 도시가 마음에 들어요.","en":"I like this city.","alt":[],"audio":"audio/travel-033.mp3","reviewed":false},
-  {"id":"travel-034","level":1,"ko":"길이 복잡해요.","en":"The streets are confusing.","alt":[],"audio":"audio/travel-034.mp3","reviewed":false},
+  {"id":"travel-034","level":1,"ko":"길이 헷갈려요.","en":"The streets are confusing.","alt":[],"audio":"audio/travel-034.mp3","reviewed":false},
   {"id":"travel-035","level":1,"ko":"공항으로 가 주세요.","en":"To the airport, please.","alt":[],"audio":"audio/travel-035.mp3","reviewed":false},
   {"id":"travel-036","level":1,"ko":"한국어 하세요?","en":"Do you speak Korean?","alt":[],"audio":"audio/travel-036.mp3","reviewed":false},
   {"id":"travel-037","level":1,"ko":"우리 도착했어.","en":"We're here.","alt":["We made it."],"audio":"audio/travel-037.mp3","reviewed":false},
