@@ -1341,7 +1341,7 @@
  },
  "travel-085": {
   "voice": "ZoiZ8fuDWInAcwPXaVeq",
-  "en": "The line was so long that we didn't get into the museum."
+  "en": "The line was so long that we couldn't get into the museum."
  },
  "travel-088": {
   "voice": "DODLEQrClDo8wCz460ld",
@@ -2113,7 +2113,7 @@
  },
  "feelings-029": {
   "voice": "OYTbf65OHHFELVut7v2H",
-  "en": "I'm surprised!"
+  "en": "That surprised me!"
  },
  "feelings-031": {
   "voice": "XfNU2rGpBa01ckF309OY",
@@ -3397,7 +3397,7 @@
  },
  "questions-100": {
   "voice": "XfNU2rGpBa01ckF309OY",
-  "en": "I heard the explanation, but I still don't get it."
+  "en": "I listened to the explanation, but I still don't get it."
  },
  "questions-101": {
   "voice": "MFZUKuGQUsGJPQjTS4wC",
@@ -3645,7 +3645,7 @@
  },
  "situations-037": {
   "voice": "g6xIsTj2HwM6VR4iXFCw",
-  "en": "There's no smoking here."
+  "en": "You can't smoke here."
  },
  "situations-039": {
   "voice": "EST9Ui6982FZPSi7gCHi",
@@ -3797,7 +3797,7 @@
  },
  "situations-075": {
   "voice": "XfNU2rGpBa01ckF309OY",
-  "en": "I stepped away for a minute, and my wallet was gone."
+  "en": "I stepped away for a minute, and when I came back, my wallet was gone."
  },
  "situations-076": {
   "voice": "MFZUKuGQUsGJPQjTS4wC",
