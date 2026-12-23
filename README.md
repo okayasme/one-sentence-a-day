@@ -38,11 +38,10 @@ node tools/check-content.mjs
 
 ### 일레븐랩스로 만들기
 
-프로젝트 폴더의 `.env.local`에 키와 목소리 ID를 넣습니다. 이 파일은 GitHub에 올라가지 않습니다.
+프로젝트 폴더의 `.env.local`에 키를 넣습니다. 이 파일은 GitHub에 올라가지 않습니다.
 
 ```
 ELEVENLABS_API_KEY=
-ELEVENLABS_VOICE_ID=
 ```
 
 ```bash
@@ -51,7 +50,10 @@ node tools/make-audio.mjs --make --limit 3   # 3개만 시험
 node tools/make-audio.mjs --make             # 검수 완료(reviewed: true) 문장 모두
 ```
 
-검수 전 문장까지 만들려면 `--all`을 붙입니다. 이미 만든 음성은 건너뛰고, 영어 문장이 바뀐 것만 다시 만듭니다.
+검수 전 문장까지 만들려면 `--all`을 붙입니다. 이미 만든 음성은 건너뛰고, 영어 문장이나 목소리가 바뀐 것만 다시 만듭니다.
+
+목소리는 `audio/voices.json`에 있습니다. 문장마다 목소리가 돌아가며 바뀌고, 10명이면 1,000문장을 100개씩 나눠 맡습니다.
+한 명의 `id`를 바꾸면 그 목소리의 문장만 다시 만들어집니다. 목소리 수를 바꾸면 대부분을 다시 만들어야 하니 주의하세요.
 
 ### 직접 녹음한 파일 쓰기
 
