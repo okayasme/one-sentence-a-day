@@ -2,6 +2,7 @@ import { createPlayer } from './audio.js';
 import { createCloud } from './cloud.js';
 import { SUPABASE_KEY, SUPABASE_URL } from './config.js';
 import { loadContent } from './content.js';
+import { APP_LOGIN, native } from './native.js';
 import { createSession, dueSentences } from './session.js';
 import { createStore, localAdapter } from './store.js';
 import { choose, toast } from './ui.js';
@@ -21,7 +22,7 @@ let path = '';
 const ctx = {
   local: {}, // 화면을 떠나면 비워지는 임시 상태
   store: createStore(localAdapter(), {
-    onError: () => toast('기록을 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.'),
+    onError: () => toast('기록을 저장하지 못했어요. 기기의 저장 공간을 확인해 주세요.'),
     onChange: () => syncSoon(),
   }),
   cloud: null,
@@ -146,6 +147,28 @@ async function finishLogin(hash) {
   }
 }
 
+/** 앱에서만: 기기의 뒤로 가기 버튼과, 로그인 메일의 링크로 앱이 열리는 경우를 처리한다. */
+function startNative() {
+  native.App.addListener('backButton', () => {
+    const sheet = document.getElementById('sheet');
+    if (sheet.open) sheet.close('');
+    else if (path === '/') native.App.minimizeApp();
+    else history.back();
+  });
+  native.App.addListener('appUrlOpen', async ({ url }) => {
+    if (!ctx.cloud || !url.startsWith(APP_LOGIN)) return;
+    ctx.go('#/settings');
+    try {
+      await ctx.cloud.acceptCode(url);
+      toast('로그인했어요. 이제 기록이 다른 기기에서도 이어져요.');
+      syncNow();
+    } catch {
+      toast('로그인 링크가 만료됐거나 이미 사용됐어요. 설정에서 다시 받아 주세요.');
+    }
+    refresh();
+  });
+}
+
 async function start() {
   const link = /[#&](access_token|error|error_code)=/.test(location.hash) ? location.hash : '';
   if (link) history.replaceState(null, '', `${location.pathname}#/settings`);
@@ -162,6 +185,7 @@ async function start() {
   await finishLogin(link);
   ctx.cloud?.sync();
   refresh();
+  if (native) startNative();
 }
 start();
 window.addEventListener('online', syncNow);

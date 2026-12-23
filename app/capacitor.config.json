@@ -1,0 +1,9 @@
+{
+  "appId": "com.okayasme.hanmunjang",
+  "appName": "한 문장씩",
+  "webDir": "www",
+  "backgroundColor": "#F8F5EF",
+  "plugins": {
+    "SystemBars": { "style": "LIGHT" }
+  }
+}

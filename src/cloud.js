@@ -6,6 +6,7 @@ const AUTH = 'hanmunjang:auth';
 const SYNC = 'hanmunjang:sync'; // { uid, state: 마지막으로 맞춘 기록, pending: 결과를 아직 모르는 저장 }
 const EMAIL = 'hanmunjang:email';
 const DEVICE = 'hanmunjang:device';
+const VERIFIER = 'hanmunjang:verifier'; // 앱 로그인을 요청한 기기만 아는 값(PKCE)
 const clone = (v) => parseState(JSON.stringify(v));
 
 export function createCloud({ url, key, store, storage = globalThis.localStorage, fetch = globalThis.fetch.bind(globalThis),
@@ -134,6 +135,18 @@ export function createCloud({ url, key, store, storage = globalThis.localStorage
     return running;
   }
 
+  function enter(t, user) {
+    const old = read(SYNC);
+    if (old && old.uid !== user.id) {
+      // 이 기기의 기록은 다른 계정 것이다. 섞지 않고 따로 남겨 둔다.
+      storage.setItem(`hanmunjang:account:${old.uid}`, JSON.stringify(store.state()));
+      store.replace(emptyState);
+      write(SYNC, null);
+    }
+    keep(t, user);
+    write(EMAIL, null);
+  }
+
   return {
     sync,
     get user() { return session()?.user ?? null; },
@@ -141,8 +154,16 @@ export function createCloud({ url, key, store, storage = globalThis.localStorage
     get lastSync() { return lastSync; },
     get sentTo() { return read(EMAIL); },
 
-    async sendLink(email, redirect) {
-      await call(`/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`, { method: 'POST', body: { email, create_user: true } });
+    /** pkce: 앱으로 돌아오는 로그인. 다른 앱이 링크를 가로채도 이 기기의 verifier 없이는 쓸 수 없다. */
+    async sendLink(email, redirect, { pkce = false } = {}) {
+      const body = { email, create_user: true };
+      const verifier = pkce ? base64url(crypto.getRandomValues(new Uint8Array(32))) : null;
+      if (pkce) {
+        const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+        Object.assign(body, { code_challenge: base64url(new Uint8Array(hash)), code_challenge_method: 's256' });
+      }
+      await call(`/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`, { method: 'POST', body });
+      if (pkce) write(VERIFIER, verifier);
       write(EMAIL, email.toLowerCase());
     },
     /** 메일의 링크로 돌아왔을 때. 이 브라우저에서 요청한 로그인이 아니면 confirm으로 먼저 묻는다. */
@@ -153,16 +174,18 @@ export function createCloud({ url, key, store, storage = globalThis.localStorage
       if (!access || !q.get('refresh_token')) return false;
       const user = await call('/auth/v1/user', { token: access });
       if (read(EMAIL) !== user.email?.toLowerCase() && !(await confirm(user.email))) return false;
-      const old = read(SYNC);
-      if (old && old.uid !== user.id) {
-        // 이 기기의 기록은 다른 계정 것이다. 섞지 않고 따로 남겨 둔다.
-        storage.setItem(`hanmunjang:account:${old.uid}`, JSON.stringify(store.state()));
-        store.replace(emptyState);
-        write(SYNC, null);
-      }
-      keep(Object.fromEntries(q), user);
-      write(EMAIL, null);
+      enter(Object.fromEntries(q), user);
       return true;
+    },
+    /** 앱에서 요청한 로그인 링크가 앱으로 돌아왔을 때. */
+    async acceptCode(link) {
+      const { search, hash } = new URL(link);
+      const q = new URLSearchParams(`${search.slice(1)}&${hash.slice(1)}`);
+      const verifier = read(VERIFIER);
+      if (!q.get('code') || !verifier) throw Object.assign(new Error('링크 오류'), { code: q.get('error_code') });
+      const t = await call('/auth/v1/token?grant_type=pkce', { method: 'POST', body: { auth_code: q.get('code'), code_verifier: verifier } });
+      write(VERIFIER, null);
+      enter(t, t.user);
     },
     async signOut() {
       const s = session();
@@ -174,6 +197,8 @@ export function createCloud({ url, key, store, storage = globalThis.localStorage
     },
   };
 }
+
+const base64url = (bytes) => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 
 /** 키 순서가 달라도 같은 기록인지 비교할 수 있게 정렬한다. */
 function sorted(v) {

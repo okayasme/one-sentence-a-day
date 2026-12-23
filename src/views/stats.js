@@ -1,4 +1,5 @@
 import { addDays, weekdayOf } from '../dates.js';
+import { APP_LOGIN, native, saveFile } from '../native.js';
 import { streak, totals } from '../store.js';
 import { bar, choose, esc, icon, toast } from '../ui.js';
 
@@ -112,7 +113,7 @@ export function settings(ctx) {
       ${syncPanel(ctx)}
       <section class="panel">
         <h2>학습 기록 백업</h2>
-        <p class="panel-note">학습 기록은 지금 쓰는 브라우저에 저장돼요. 백업 파일을 외장 SSD 등에 따로 보관해 둘 수 있어요.</p>
+        <p class="panel-note">학습 기록은 ${native ? '이 기기' : '지금 쓰는 브라우저'}에 저장돼요. 백업 파일을 ${native ? '구글 드라이브' : '외장 SSD'} 등에 따로 보관해 둘 수 있어요.</p>
         <div class="buttons">
           <button class="secondary" data-act="export">백업 파일 저장</button>
           <button class="secondary" data-act="import">백업 불러오기</button>
@@ -142,7 +143,8 @@ export function settings(ctx) {
         const email = input.value.trim();
         if (!email || !input.checkValidity()) { toast('이메일 주소를 확인해 주세요.'); input.focus(); return; }
         try {
-          await cloud.sendLink(email, location.origin + location.pathname);
+          if (native) await cloud.sendLink(email, APP_LOGIN, { pkce: true });
+          else await cloud.sendLink(email, location.origin + location.pathname);
           toast('로그인 링크를 보냈어요. 메일을 확인해 주세요.');
         } catch (e) {
           toast(e.status === 429 ? '메일을 너무 자주 요청했어요. 한 시간쯤 뒤에 다시 해 주세요.'
@@ -151,9 +153,18 @@ export function settings(ctx) {
         }
         ctx.render();
       },
-      export: () => {
+      export: async () => {
+        const name = `한문장씩-백업-${store.today()}.json`;
+        if (native) {
+          try {
+            if (await saveFile(name, store.exportText())) toast('백업 파일을 저장했어요.');
+          } catch {
+            toast('백업 파일을 저장하지 못했어요. 다시 시도해 주세요.');
+          }
+          return;
+        }
         const url = URL.createObjectURL(new Blob([store.exportText()], { type: 'application/json' }));
-        const a = Object.assign(document.createElement('a'), { href: url, download: `한문장씩-백업-${store.today()}.json` });
+        const a = Object.assign(document.createElement('a'), { href: url, download: name });
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       },
@@ -166,7 +177,7 @@ export function settings(ctx) {
           const text = await file.text();
           const ok = await choose({
             title: '백업을 불러올까요?',
-            lead: '지금 이 브라우저에 있는 기록은 백업 내용으로 바뀌어요.',
+            lead: '지금 이 기기에 있는 기록은 백업 내용으로 바뀌어요.',
             options: [{ value: true, label: '백업 불러오기' }],
           });
           if (!ok) return;

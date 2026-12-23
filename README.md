@@ -99,3 +99,18 @@ node --test 'test/*.test.js'
 - 저장 구조와 접근 규칙: `supabase/schema.sql`. 누구나 문장을 읽을 수 있고, 학습 기록은 본인만 읽고 쓸 수 있습니다.
 - 앱은 `data/`의 문장을 씁니다. `sentences` 표는 나중에 만들 모바일 앱 등을 위한 사본이라, 문장을 고치면 `node tools/seed-sql.mjs`가 출력하는 SQL을 SQL Editor에서 실행해 맞춥니다.
 - 기본 메일 기능은 수파베이스 조직 구성원의 이메일로만, 한 시간에 2통까지 보냅니다. 다른 사람도 로그인하게 하려면 SMTP를 연결하거나 구글 로그인을 추가합니다.
+
+## 안드로이드 앱 (`app/`)
+
+웹 앱을 그대로 담은 [Capacitor 8](https://capacitorjs.com) 앱이다. 화면·문장·음성은 웹과 같은 파일을 쓰고, 문장 1,000개와 음성은 앱 안에 들어 있어 인터넷 없이도 쓸 수 있다.
+
+```bash
+cd app && npm install      # 처음 한 번
+sh app/build-apk.sh        # app/android/app/build/outputs/apk/release/app-release.apk
+```
+
+- 문장이나 화면을 고쳤으면 `app/android/app/build.gradle`의 `versionCode`를 1 올리고 다시 빌드해 덮어 설치한다. 학습 기록은 남는다.
+- 앱에서만 쓰는 동작은 `src/native.js`(뒤로 가기, 로그인 링크, 백업 저장)와 `BackupPlugin.java`에 있다.
+- 로그인: 메일의 링크가 `com.okayasme.hanmunjang://login`으로 돌아온다. 수파베이스의 Authentication → URL Configuration → Redirect URLs에 이 주소가 있어야 한다.
+- 지금은 이 PC의 디버그 키(`~/.android/debug.keystore`)로 서명한다. 키가 바뀌면 덮어 설치할 수 없다. 플레이스토어에 올릴 때는 업로드 전용 키를 따로 만든다.
+- 빌드 캐시는 `GRADLE_USER_HOME`(기본 `/Volumes/Dev/.gradle-home`)에 둔다.

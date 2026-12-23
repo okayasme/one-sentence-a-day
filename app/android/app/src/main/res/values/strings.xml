@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">한 문장씩</string>
+    <string name="title_activity_main">한 문장씩</string>
+    <string name="package_name">com.okayasme.hanmunjang</string>
+    <string name="custom_url_scheme">com.okayasme.hanmunjang</string>
+</resources>

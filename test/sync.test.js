@@ -163,3 +163,33 @@ test('직접 요청하지 않은 로그인 링크는 먼저 묻는다', async ()
   assert.equal(pc.cloud.user, null);
   await assert.rejects(pc.cloud.acceptLink('#error=access_denied&error_code=otp_expired', async () => true));
 });
+
+test('앱 로그인: 요청한 기기의 verifier로만 링크를 로그인으로 바꾼다', async () => {
+  const { pc } = setup();
+  const calls = [];
+  const mem = new Map();
+  const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v), removeItem: (k) => mem.delete(k) };
+  const reply = (status, data) => ({ ok: status < 300, status, text: async () => JSON.stringify(data) });
+  const cloud = createCloud({
+    url: 'http://t', key: 'k', store: pc.store, storage, lock: (f) => f(),
+    fetch: async (u, { body }) => {
+      calls.push({ url: new URL(u), body: JSON.parse(body) });
+      return u.includes('/token') ? reply(200, { access_token: 'x', refresh_token: 'y', expires_in: 3600, user: { id: 'u1', email: 'u1@x.kr' } }) : reply(200, {});
+    },
+  });
+  await assert.rejects(cloud.acceptCode('com.x://login?code=abc')); // 요청한 적이 없는 로그인
+  assert.equal(calls.length, 0);
+
+  await cloud.sendLink('u1@x.kr', 'com.x://login', { pkce: true });
+  await assert.rejects(cloud.acceptCode('com.x://login?error=access_denied&error_code=otp_expired'));
+  assert.equal(cloud.user, null);
+
+  await cloud.acceptCode('com.x://login?code=abc');
+  const [otp, token] = calls;
+  assert.equal(otp.url.searchParams.get('redirect_to'), 'com.x://login');
+  const hash = Buffer.from(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token.body.code_verifier))).toString('base64url');
+  assert.equal(otp.body.code_challenge, hash);
+  assert.equal(token.body.auth_code, 'abc');
+  assert.equal(cloud.user.email, 'u1@x.kr');
+  await assert.rejects(cloud.acceptCode('com.x://login?code=abc')); // 같은 링크를 두 번 쓸 수 없다.
+});
