@@ -3,6 +3,8 @@
 //   node tools/make-audio.mjs --make --limit 3    검수된 문장 3개만 만들기
 //   node tools/make-audio.mjs --make              검수된 문장 모두 만들기
 //   --all 을 붙이면 검수 전 문장도 포함한다.
+//   --level 4         Level 4까지만 만든다.
+//   --max-credits N   이번 실행에서 N크레딧을 넘기 전에 멈춘다.
 import { existsSync } from 'node:fs';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
@@ -10,10 +12,15 @@ import { readAll, root } from './content-files.mjs';
 import { readVoices, voiceIndex } from './voices.mjs';
 
 const { values: opt } = parseArgs({
-  options: { make: { type: 'boolean' }, all: { type: 'boolean' }, limit: { type: 'string' } },
+  options: { make: { type: 'boolean' }, all: { type: 'boolean' }, limit: { type: 'string' }, level: { type: 'string' }, 'max-credits': { type: 'string' } },
 });
 const limit = opt.limit === undefined ? Infinity : Number(opt.limit);
 if (!(limit > 0)) stop('--limit 뒤에는 1 이상의 숫자를 써 주세요.');
+
+const maxLevel = opt.level === undefined ? 5 : Number(opt.level);
+if (!(maxLevel >= 1 && maxLevel <= 5)) stop('--level 뒤에는 1~5를 써 주세요.');
+const maxCredits = opt['max-credits'] === undefined ? Infinity : Number(opt['max-credits']);
+if (!(maxCredits > 0)) stop('--max-credits 뒤에는 1 이상의 숫자를 써 주세요.');
 
 function stop(message) {
   console.error(message);
@@ -32,7 +39,7 @@ const voices = await readVoices().catch((e) => stop(e.message));
 if (!voices.length) stop('audio/voices.json에 목소리를 넣어 주세요.');
 const sentences = (await readAll()).flatMap((c, i) =>
   c.list.map((s) => ({ ...s, voice: voices[voiceIndex(s.id, i, voices.length)] })));
-const wanted = sentences.filter((s) => opt.all || s.reviewed);
+const wanted = sentences.filter((s) => (opt.all || s.reviewed) && s.level <= maxLevel);
 const missing = wanted.filter((s) => {
   if (!existsSync(`${root}/audio/${s.id}.mp3`)) return true;
   const m = made[s.id];
@@ -72,7 +79,8 @@ async function speak({ en: text, voice }) {
     if (res.ok) {
       const data = Buffer.from(await res.arrayBuffer());
       if (!res.headers.get('content-type')?.startsWith('audio/') || !data.length) throw new Error('음성이 아닌 응답이 왔습니다.');
-      return data;
+      const cost = Number(res.headers.get('character-cost'));
+      return { data, cost: cost > 0 ? cost : text.length };
     }
     const detail = (await res.text()).slice(0, 300);
     if ((res.status === 429 || res.status >= 500) && attempt < 4) { await wait(2000 * attempt); continue; }
@@ -82,22 +90,39 @@ async function speak({ en: text, voice }) {
 
 let done = 0;
 let failure = null;
+let spent = 0; // 실제로 차감된 크레딧
+let pending = 0; // 지금 만들고 있는 문장의 예상 크레딧
+const record = () => save(madePath, `${JSON.stringify(made, null, 1)}\n`);
 const queue = [...todo];
 async function worker() {
   while (queue.length && !failure) {
+    if (spent + pending + queue[0].en.length > maxCredits) {
+      failure ??= new Error(`크레딧 상한 ${maxCredits}에 도달했습니다.`);
+      break;
+    }
     const s = queue.shift();
+    pending += s.en.length;
     try {
-      await save(`${root}/audio/${s.id}.mp3`, await speak(s));
+      const { data, cost } = await speak(s);
+      spent += cost;
+      await save(`${root}/audio/${s.id}.mp3`, data);
       made[s.id] = { voice: s.voice.id, en: s.en };
       done += 1;
-      if (done % 25 === 0) console.log(`${done} / ${todo.length}`);
+      if (done % 50 === 0) console.log(`${done} / ${todo.length}, ${spent}크레딧`);
     } catch (e) {
       failure ??= e; // 키나 크레딧 문제일 수 있으니 바로 멈춘다. 다시 실행하면 이어서 만든다.
+    } finally {
+      pending -= s.en.length;
     }
   }
 }
+// 도중에 꺼져도 만든 기록이 남도록 한 번씩 저장한다.
+let saving = Promise.resolve();
+const saver = setInterval(() => { saving = saving.then(record); }, 10000);
 await Promise.all([worker(), worker()]);
-await save(madePath, `${JSON.stringify(made, null, 1)}\n`);
-console.log(`만든 음성: ${done}개`);
+clearInterval(saver);
+await saving;
+await record();
+console.log(`만든 음성: ${done}개, 사용한 크레딧: ${spent.toLocaleString()}`);
 await import('./sync-audio.mjs');
 if (failure) stop(`중간에 멈췄습니다. ${failure.message}`);
