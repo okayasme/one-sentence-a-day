@@ -1,0 +1,17 @@
+[
+  {"id":"feelings-001","level":1,"ko":"정말 행복해요.","en":"I'm really happy.","alt":["I'm so happy."],"audio":null,"reviewed":false},
+  {"id":"feelings-002","level":1,"ko":"저는 이 노래가 좋아요.","en":"I like this song.","alt":["I love this song."],"audio":null,"reviewed":false},
+  {"id":"feelings-003","level":1,"ko":"조금 피곤해요.","en":"I'm a little tired.","alt":["I'm kind of tired."],"audio":null,"reviewed":false},
+  {"id":"feelings-004","level":2,"ko":"저도 그렇게 생각해요.","en":"I think so too.","alt":["I agree."],"audio":null,"reviewed":false},
+  {"id":"feelings-005","level":2,"ko":"그건 좋은 생각이 아닌 것 같아요.","en":"I don't think that's a good idea.","alt":["I'm not sure that's a good idea."],"audio":null,"reviewed":false},
+  {"id":"feelings-006","level":2,"ko":"내일 발표 때문에 긴장돼요.","en":"I'm nervous about my presentation tomorrow.","alt":["I'm nervous about tomorrow's presentation."],"audio":null,"reviewed":false},
+  {"id":"feelings-007","level":3,"ko":"생각했던 것보다 훨씬 재미있었어요.","en":"It was much more fun than I expected.","alt":["It was way more fun than I thought it would be."],"audio":null,"reviewed":false},
+  {"id":"feelings-008","level":3,"ko":"그 말을 듣고 속상했어요.","en":"I was hurt when I heard that.","alt":["I felt hurt when I heard that."],"audio":null,"reviewed":false},
+  {"id":"feelings-009","level":3,"ko":"요즘 스트레스를 많이 받고 있어요.","en":"I've been under a lot of stress lately.","alt":["I've been really stressed out lately."],"audio":null,"reviewed":false},
+  {"id":"feelings-010","level":4,"ko":"솔직히 말하면 어떻게 해야 할지 모르겠어요.","en":"To be honest, I don't know what to do.","alt":["Honestly, I'm not sure what to do."],"audio":null,"reviewed":false},
+  {"id":"feelings-011","level":4,"ko":"무슨 말인지는 알겠지만 저는 생각이 달라요.","en":"I see what you mean, but I see it differently.","alt":["I understand what you're saying, but I don't agree."],"audio":null,"reviewed":false},
+  {"id":"feelings-012","level":4,"ko":"네가 와 줘서 얼마나 기뻤는지 몰라.","en":"You have no idea how happy I was that you came.","alt":["I can't tell you how happy I was that you came."],"audio":null,"reviewed":false},
+  {"id":"feelings-013","level":5,"ko":"그 일은 이제 그만 잊고 넘어가려고 해요.","en":"I'm trying to put it behind me and move on.","alt":["I'm trying to let it go and move on."],"audio":null,"reviewed":false},
+  {"id":"feelings-014","level":5,"ko":"기대를 너무 많이 해서 그런지 조금 실망했어요.","en":"I was a little disappointed, maybe because I had my hopes up too high.","alt":["Maybe I expected too much, but I was a little let down."],"audio":null,"reviewed":false},
+  {"id":"feelings-015","level":5,"ko":"말로 표현할 수 없을 만큼 감사해요.","en":"I can't put into words how grateful I am.","alt":["I can't thank you enough."],"audio":null,"reviewed":false}
+]

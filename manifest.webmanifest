@@ -1,0 +1,10 @@
+{
+  "name": "한 문장씩", "short_name": "한 문장씩", "lang": "ko",
+  "description": "오늘도 한 문장씩, 영어와 가까워지기.",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#F8F5EF", "theme_color": "#F8F5EF",
+  "icons": [
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

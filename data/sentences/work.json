@@ -1,0 +1,17 @@
+[
+  {"id":"work-001","level":1,"ko":"저 지금 바빠요.","en":"I'm busy right now.","alt":["I'm a bit tied up right now."],"audio":null,"reviewed":false},
+  {"id":"work-002","level":1,"ko":"회의는 3시에 있어요.","en":"The meeting is at three.","alt":["We have a meeting at three."],"audio":null,"reviewed":false},
+  {"id":"work-003","level":1,"ko":"저는 마케팅팀에서 일해요.","en":"I work in marketing.","alt":["I'm on the marketing team."],"audio":null,"reviewed":false},
+  {"id":"work-004","level":2,"ko":"나는 오늘 일찍 퇴근하고 싶어.","en":"I'd like to leave work early today.","alt":["I want to leave work early today.","I'm hoping to get off work early today."],"audio":null,"reviewed":false},
+  {"id":"work-005","level":2,"ko":"그 파일 좀 보내 주시겠어요?","en":"Could you send me that file?","alt":["Would you mind sending me that file?"],"audio":null,"reviewed":false},
+  {"id":"work-006","level":2,"ko":"점심시간은 보통 12시부터예요.","en":"Our lunch break usually starts at noon.","alt":["We usually take lunch at twelve."],"audio":null,"reviewed":false},
+  {"id":"work-007","level":3,"ko":"보고서를 아직 다 못 끝냈어요.","en":"I haven't finished the report yet.","alt":["I'm not done with the report yet."],"audio":null,"reviewed":false},
+  {"id":"work-008","level":3,"ko":"내일까지 이메일로 보내 드릴게요.","en":"I'll email it to you by tomorrow.","alt":["You'll have it in your inbox by tomorrow."],"audio":null,"reviewed":false},
+  {"id":"work-009","level":3,"ko":"이 회사에 다닌 지 5년 됐어요.","en":"I've been with this company for five years.","alt":["I've worked here for five years."],"audio":null,"reviewed":false},
+  {"id":"work-010","level":4,"ko":"회의가 길어져서 점심을 못 먹었어요.","en":"The meeting ran long, so I didn't get to eat lunch.","alt":["I missed lunch because the meeting ran over."],"audio":null,"reviewed":false},
+  {"id":"work-011","level":4,"ko":"마감일을 맞추려면 오늘 시작해야 해요.","en":"We need to start today if we want to meet the deadline.","alt":["To make the deadline, we have to start today."],"audio":null,"reviewed":false},
+  {"id":"work-012","level":4,"ko":"궁금한 점이 있으시면 언제든지 연락 주세요.","en":"If you have any questions, feel free to contact me.","alt":["Please let me know if you have any questions."],"audio":null,"reviewed":false},
+  {"id":"work-013","level":5,"ko":"이 건은 나중에 다시 논의하는 게 좋겠습니다.","en":"I think we should revisit this later.","alt":["Let's circle back to this later."],"audio":null,"reviewed":false},
+  {"id":"work-014","level":5,"ko":"일정이 빠듯하지만 어떻게든 해낼 수 있을 것 같아요.","en":"The schedule is tight, but I think we can pull it off.","alt":["It's a tight schedule, but I think we can make it work."],"audio":null,"reviewed":false},
+  {"id":"work-015","level":5,"ko":"괜히 기대하시게 하고 싶지 않아서 미리 말씀드려요.","en":"I don't want to get your hopes up, so I'm letting you know now.","alt":["I'm telling you in advance because I don't want to get your hopes up."],"audio":null,"reviewed":false}
+]

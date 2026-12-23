@@ -1,0 +1,17 @@
+[
+  {"id":"situations-001","level":1,"ko":"도와주세요!","en":"Please help me!","alt":["Help me, please!"],"audio":null,"reviewed":false},
+  {"id":"situations-002","level":1,"ko":"잠시만요.","en":"Just a moment, please.","alt":["Hold on a second."],"audio":null,"reviewed":false},
+  {"id":"situations-003","level":1,"ko":"늦어서 죄송해요.","en":"Sorry I'm late.","alt":["I'm sorry for being late."],"audio":null,"reviewed":false},
+  {"id":"situations-004","level":2,"ko":"병원에 가야 할 것 같아요.","en":"I think I need to see a doctor.","alt":["I think I should go to the doctor."],"audio":null,"reviewed":false},
+  {"id":"situations-005","level":2,"ko":"여기 앉아도 될까요?","en":"Can I sit here?","alt":["Do you mind if I sit here?"],"audio":null,"reviewed":false},
+  {"id":"situations-006","level":2,"ko":"조금만 천천히 말씀해 주세요.","en":"Please speak a little more slowly.","alt":["Could you slow down a little, please?"],"audio":null,"reviewed":false},
+  {"id":"situations-007","level":3,"ko":"지갑을 잃어버렸어요.","en":"I lost my wallet.","alt":["I've lost my wallet."],"audio":null,"reviewed":false},
+  {"id":"situations-008","level":3,"ko":"어제부터 머리가 아파요.","en":"I've had a headache since yesterday.","alt":["My head has been hurting since yesterday."],"audio":null,"reviewed":false},
+  {"id":"situations-009","level":3,"ko":"지금 가고 있어요. 5분이면 도착해요.","en":"I'm on my way. I'll be there in five minutes.","alt":["I'm heading over now. I'll be there in five."],"audio":null,"reviewed":false},
+  {"id":"situations-010","level":4,"ko":"전화를 잘못 거신 것 같아요.","en":"I think you have the wrong number.","alt":["You must have the wrong number."],"audio":null,"reviewed":false},
+  {"id":"situations-011","level":4,"ko":"차가 너무 막혀서 조금 늦을 것 같아요.","en":"Traffic is really bad, so I might be a little late.","alt":["I'm stuck in traffic, so I'll probably be a bit late."],"audio":null,"reviewed":false},
+  {"id":"situations-012","level":4,"ko":"휴대폰을 택시에 두고 내렸는데 어떻게 해야 하죠?","en":"I left my phone in a taxi. What should I do?","alt":["I left my phone in a cab. What do I do now?"],"audio":null,"reviewed":false},
+  {"id":"situations-013","level":5,"ko":"번거롭게 해서 죄송하지만 한 번만 더 확인해 주시겠어요?","en":"Sorry to bother you, but could you check one more time?","alt":["I hate to trouble you, but could you double-check that?"],"audio":null,"reviewed":false},
+  {"id":"situations-014","level":5,"ko":"급한 일이 생겨서 약속을 미뤄야 할 것 같아요.","en":"Something urgent came up, so I think we'll have to reschedule.","alt":["Something's come up. I'm afraid I need to reschedule."],"audio":null,"reviewed":false},
+  {"id":"situations-015","level":5,"ko":"만일을 대비해서 여유 있게 출발하는 게 좋겠어요.","en":"We should leave a little early, just in case.","alt":["Let's give ourselves some extra time, just in case."],"audio":null,"reviewed":false}
+]

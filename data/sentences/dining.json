@@ -1,0 +1,17 @@
+[
+  {"id":"dining-001","level":1,"ko":"물 좀 주세요.","en":"Can I have some water, please?","alt":["Could I get some water, please?"],"audio":null,"reviewed":false},
+  {"id":"dining-002","level":1,"ko":"이거 얼마예요?","en":"How much is this?","alt":["How much does this cost?"],"audio":null,"reviewed":false},
+  {"id":"dining-003","level":1,"ko":"저는 이걸로 할게요.","en":"I'll have this one.","alt":["I'll take this one."],"audio":null,"reviewed":false},
+  {"id":"dining-004","level":2,"ko":"두 명 자리 있나요?","en":"Do you have a table for two?","alt":["Can we get a table for two?"],"audio":null,"reviewed":false},
+  {"id":"dining-005","level":2,"ko":"그냥 둘러보는 중이에요.","en":"I'm just looking around.","alt":["I'm just browsing."],"audio":null,"reviewed":false},
+  {"id":"dining-006","level":2,"ko":"이거 입어 봐도 돼요?","en":"Can I try this on?","alt":["Could I try this on?"],"audio":null,"reviewed":false},
+  {"id":"dining-007","level":3,"ko":"7시에 두 명으로 예약했어요.","en":"I made a reservation for two at seven.","alt":["I have a reservation for two at seven."],"audio":null,"reviewed":false},
+  {"id":"dining-008","level":3,"ko":"저희 아직 주문 안 했어요.","en":"We haven't ordered yet.","alt":["We still haven't ordered."],"audio":null,"reviewed":false},
+  {"id":"dining-009","level":3,"ko":"이 신발은 세일할 때 샀어요.","en":"I bought these shoes on sale.","alt":["I got these shoes on sale."],"audio":null,"reviewed":false},
+  {"id":"dining-010","level":4,"ko":"이거 너무 큰데 더 작은 사이즈 있나요?","en":"This is too big. Do you have it in a smaller size?","alt":["This is too big for me. Do you have a smaller one?"],"audio":null,"reviewed":false},
+  {"id":"dining-011","level":4,"ko":"영수증이 있으면 환불받을 수 있나요?","en":"Can I get a refund if I have the receipt?","alt":["Can I return this for a refund with the receipt?"],"audio":null,"reviewed":false},
+  {"id":"dining-012","level":4,"ko":"제가 매운 걸 잘 못 먹는데, 덜 맵게 해 주실 수 있나요?","en":"I can't handle spicy food very well. Could you make it less spicy?","alt":["I'm not good with spicy food. Could you make it milder?"],"audio":null,"reviewed":false},
+  {"id":"dining-013","level":5,"ko":"제가 살게요. 지난번에 사 주셨잖아요.","en":"It's on me. You got it last time.","alt":["Let me get this one. You paid last time."],"audio":null,"reviewed":false},
+  {"id":"dining-014","level":5,"ko":"가격에 비해 품질이 정말 좋아요.","en":"It's really good quality for the price.","alt":["You really get your money's worth."],"audio":null,"reviewed":false},
+  {"id":"dining-015","level":5,"ko":"살까 말까 고민하다가 결국 그냥 나왔어요.","en":"I went back and forth on it, but I ended up leaving without it.","alt":["I couldn't decide whether to buy it, so I ended up just leaving."],"audio":null,"reviewed":false}
+]

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>한 문장씩</title>
+  <meta name="description" content="오늘도 한 문장씩, 영어와 가까워지기.">
+  <meta name="theme-color" content="#F8F5EF">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.8/index.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="brand" href="#/" data-match="-">한 문장씩</a>
+    <a href="#/" data-match=" settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>홈</span></a>
+    <a href="#/categories" data-match="categories category"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM9 7h4v13H9zM13.5 7.6l3.7-1 3.3 12.6-3.7 1z"/></svg><span>카테고리</span></a>
+    <a href="#/review" data-match="review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 4v4h-4"/></svg><span>복습</span></a>
+    <a href="#/favorites" data-match="favorites"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4.5 15 4.5 9.6A4 4 0 0 1 12 7.7a4 4 0 0 1 7.5 1.9C19.5 15 12 19.5 12 19.5z"/></svg><span>즐겨찾기</span></a>
+    <a href="#/stats" data-match="stats"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V6M17 16v-7"/></svg><span>기록</span></a>
+  </nav>
+  <main id="view"></main>
+  <dialog id="sheet"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

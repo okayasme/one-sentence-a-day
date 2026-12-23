@@ -1,0 +1,17 @@
+[
+  {"id":"daily-001","level":1,"ko":"나 배고파.","en":"I'm hungry.","alt":["I'm getting hungry."],"audio":null,"reviewed":false},
+  {"id":"daily-002","level":1,"ko":"오늘 날씨가 좋네요.","en":"The weather is nice today.","alt":["It's nice out today."],"audio":null,"reviewed":false},
+  {"id":"daily-003","level":1,"ko":"저는 매일 아침 커피를 마셔요.","en":"I drink coffee every morning.","alt":["I have coffee every morning."],"audio":null,"reviewed":false},
+  {"id":"daily-004","level":2,"ko":"저는 보통 7시에 일어나요.","en":"I usually get up at seven.","alt":["I usually wake up at seven."],"audio":null,"reviewed":false},
+  {"id":"daily-005","level":2,"ko":"자기 전에 불 좀 꺼 줘.","en":"Turn off the lights before you go to bed.","alt":["Can you turn off the lights before bed?"],"audio":null,"reviewed":false},
+  {"id":"daily-006","level":2,"ko":"주말에는 주로 집에서 쉬어요.","en":"I usually relax at home on weekends.","alt":["I mostly stay home and rest on weekends."],"audio":null,"reviewed":false},
+  {"id":"daily-007","level":3,"ko":"어젯밤에 너무 늦게 잤어.","en":"I went to bed too late last night.","alt":["I stayed up too late last night."],"audio":null,"reviewed":false},
+  {"id":"daily-008","level":3,"ko":"샤워하고 있을 때 전화가 왔어요.","en":"The phone rang while I was taking a shower.","alt":["I got a call while I was in the shower."],"audio":null,"reviewed":false},
+  {"id":"daily-009","level":3,"ko":"이 동네에 산 지 3년 됐어요.","en":"I've lived in this neighborhood for three years.","alt":["I've been living in this neighborhood for three years."],"audio":null,"reviewed":false},
+  {"id":"daily-010","level":4,"ko":"비가 올 것 같아서 우산을 챙겼어요.","en":"I brought an umbrella because it looked like it was going to rain.","alt":["It looked like rain, so I brought an umbrella."],"audio":null,"reviewed":false},
+  {"id":"daily-011","level":4,"ko":"세탁기가 고장 나서 빨래방에 가야 해요.","en":"I have to go to the laundromat because my washing machine broke down.","alt":["My washer is broken, so I have to go to the laundromat."],"audio":null,"reviewed":false},
+  {"id":"daily-012","level":4,"ko":"청소를 끝내자마자 아이들이 다시 어질러 놨어요.","en":"As soon as I finished cleaning, the kids made a mess again.","alt":["The kids messed everything up again right after I finished cleaning."],"audio":null,"reviewed":false},
+  {"id":"daily-013","level":5,"ko":"요즘은 시간이 어떻게 가는지 모르겠어요.","en":"I don't know where the time goes these days.","alt":["Time just flies by these days."],"audio":null,"reviewed":false},
+  {"id":"daily-014","level":5,"ko":"아침형 인간이 되려고 했는데 작심삼일이었어요.","en":"I tried to become a morning person, but it didn't last long.","alt":["I tried to become a morning person, but I gave up after a few days."],"audio":null,"reviewed":false},
+  {"id":"daily-015","level":5,"ko":"미루다 보니 집안일이 산더미처럼 쌓였어요.","en":"I kept putting off the housework, and now it's really piled up.","alt":["I kept putting off the chores, and now there's a mountain of them."],"audio":null,"reviewed":false}
+]

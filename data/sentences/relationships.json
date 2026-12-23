@@ -1,0 +1,17 @@
+[
+  {"id":"relationships-001","level":1,"ko":"이쪽은 제 친구예요.","en":"This is my friend.","alt":["I'd like you to meet my friend."],"audio":null,"reviewed":false},
+  {"id":"relationships-002","level":1,"ko":"만나서 반가워요.","en":"Nice to meet you.","alt":["It's great to meet you."],"audio":null,"reviewed":false},
+  {"id":"relationships-003","level":1,"ko":"보고 싶어.","en":"I miss you.","alt":["I really miss you."],"audio":null,"reviewed":false},
+  {"id":"relationships-004","level":2,"ko":"이번 주말에 시간 있어?","en":"Are you free this weekend?","alt":["Do you have time this weekend?"],"audio":null,"reviewed":false},
+  {"id":"relationships-005","level":2,"ko":"나중에 전화할게.","en":"I'll call you later.","alt":["I'll give you a call later."],"audio":null,"reviewed":false},
+  {"id":"relationships-006","level":2,"ko":"저는 언니랑 사이가 좋아요.","en":"I get along well with my sister.","alt":["My sister and I get along well."],"audio":null,"reviewed":false},
+  {"id":"relationships-007","level":3,"ko":"우리는 고등학교 때부터 친구예요.","en":"We've been friends since high school.","alt":["We've known each other since high school."],"audio":null,"reviewed":false},
+  {"id":"relationships-008","level":3,"ko":"오랜만에 옛 친구를 만났어요.","en":"I met up with an old friend for the first time in a while.","alt":["I caught up with an old friend I hadn't seen in a while."],"audio":null,"reviewed":false},
+  {"id":"relationships-009","level":3,"ko":"어제 남자 친구랑 싸웠어.","en":"I had a fight with my boyfriend yesterday.","alt":["My boyfriend and I had a fight yesterday."],"audio":null,"reviewed":false},
+  {"id":"relationships-010","level":4,"ko":"연락하려고 했는데 깜빡했어.","en":"I was going to get in touch, but I forgot.","alt":["I meant to text you, but it slipped my mind."],"audio":null,"reviewed":false},
+  {"id":"relationships-011","level":4,"ko":"도움이 필요하면 언제든지 말해.","en":"If you need any help, just let me know.","alt":["Let me know anytime you need help."],"audio":null,"reviewed":false},
+  {"id":"relationships-012","level":4,"ko":"제 상사는 처음엔 차가워 보이지만 알고 보면 따뜻한 사람이에요.","en":"My boss seems cold at first, but is actually really warm once you get to know them.","alt":["My boss comes across as cold at first, but is actually a kind person."],"audio":null,"reviewed":false},
+  {"id":"relationships-013","level":5,"ko":"우리는 만나자마자 마음이 잘 통했어요.","en":"We hit it off right away.","alt":["We clicked as soon as we met."],"audio":null,"reviewed":false},
+  {"id":"relationships-014","level":5,"ko":"바쁘다는 핑계로 연락을 못 해서 미안해.","en":"I'm sorry I haven't kept in touch. I know being busy is no excuse.","alt":["Sorry I've been out of touch. Being busy is no excuse."],"audio":null,"reviewed":false},
+  {"id":"relationships-015","level":5,"ko":"시간이 지나면서 자연스럽게 멀어졌어요.","en":"We just drifted apart over time.","alt":["We grew apart as time went by."],"audio":null,"reviewed":false}
+]

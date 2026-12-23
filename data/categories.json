@@ -1,0 +1,10 @@
+[
+  { "id": "daily", "name": "일상생활", "note": "아침부터 잠들기 전까지" },
+  { "id": "work", "name": "직장생활 및 비즈니스", "note": "회의, 이메일, 퇴근길" },
+  { "id": "travel", "name": "여행", "note": "공항에서 낯선 골목까지" },
+  { "id": "dining", "name": "식당 및 쇼핑", "note": "주문하고, 고르고, 계산하고" },
+  { "id": "feelings", "name": "감정과 의견 표현", "note": "마음을 말로 옮기는 연습" },
+  { "id": "relationships", "name": "인간관계", "note": "친구, 가족, 새로운 만남" },
+  { "id": "questions", "name": "질문과 대답", "note": "대화를 이어 가는 힘" },
+  { "id": "situations", "name": "다양한 상황별 회화", "note": "갑작스러운 순간에도" }
+]

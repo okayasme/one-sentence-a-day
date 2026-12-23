@@ -1,0 +1,17 @@
+[
+  {"id":"questions-001","level":1,"ko":"이름이 뭐예요?","en":"What's your name?","alt":["May I ask your name?"],"audio":null,"reviewed":false},
+  {"id":"questions-002","level":1,"ko":"지금 몇 시예요?","en":"What time is it?","alt":["Do you have the time?"],"audio":null,"reviewed":false},
+  {"id":"questions-003","level":1,"ko":"네, 맞아요.","en":"Yes, that's right.","alt":["Yes, that's correct."],"audio":null,"reviewed":false},
+  {"id":"questions-004","level":2,"ko":"무슨 일 하세요?","en":"What do you do?","alt":["What do you do for a living?"],"audio":null,"reviewed":false},
+  {"id":"questions-005","level":2,"ko":"얼마나 자주 운동하세요?","en":"How often do you work out?","alt":["How often do you exercise?"],"audio":null,"reviewed":false},
+  {"id":"questions-006","level":2,"ko":"다시 한번 말씀해 주시겠어요?","en":"Could you say that again?","alt":["Sorry, could you repeat that?"],"audio":null,"reviewed":false},
+  {"id":"questions-007","level":3,"ko":"주말에 뭐 했어요?","en":"What did you do over the weekend?","alt":["How did you spend your weekend?"],"audio":null,"reviewed":false},
+  {"id":"questions-008","level":3,"ko":"영어 공부한 지 얼마나 됐어요?","en":"How long have you been studying English?","alt":["How long have you been learning English?"],"audio":null,"reviewed":false},
+  {"id":"questions-009","level":3,"ko":"아니요, 아직 결정 못 했어요.","en":"No, I haven't decided yet.","alt":["No, I haven't made up my mind yet."],"audio":null,"reviewed":false},
+  {"id":"questions-010","level":4,"ko":"이거 어떻게 하는지 아세요?","en":"Do you know how to do this?","alt":["Do you know how this is done?"],"audio":null,"reviewed":false},
+  {"id":"questions-011","level":4,"ko":"왜 그렇게 생각하는지 물어봐도 될까요?","en":"Can I ask why you think so?","alt":["Do you mind if I ask why you think that?"],"audio":null,"reviewed":false},
+  {"id":"questions-012","level":4,"ko":"그가 언제 올지 아무도 몰라요.","en":"No one knows when he'll come.","alt":["Nobody knows when he's coming."],"audio":null,"reviewed":false},
+  {"id":"questions-013","level":5,"ko":"제가 제대로 이해했는지 확인하고 싶어요.","en":"I want to make sure I understood you correctly.","alt":["Let me make sure I've got this right."],"audio":null,"reviewed":false},
+  {"id":"questions-014","level":5,"ko":"시간을 되돌릴 수 있다면 뭘 하고 싶어요?","en":"If you could turn back time, what would you do?","alt":["What would you do if you could go back in time?"],"audio":null,"reviewed":false},
+  {"id":"questions-015","level":5,"ko":"상황에 따라 다른데, 보통은 괜찮아요.","en":"It depends on the situation, but it's usually fine.","alt":["It depends, but most of the time it's okay."],"audio":null,"reviewed":false}
+]

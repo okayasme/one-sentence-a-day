@@ -1,0 +1,17 @@
+[
+  {"id":"travel-001","level":1,"ko":"화장실이 어디예요?","en":"Where is the restroom?","alt":["Where's the bathroom?"],"audio":null,"reviewed":false},
+  {"id":"travel-002","level":1,"ko":"저는 한국에서 왔어요.","en":"I'm from Korea.","alt":["I come from Korea."],"audio":null,"reviewed":false},
+  {"id":"travel-003","level":1,"ko":"표 두 장 주세요.","en":"Two tickets, please.","alt":["Can I get two tickets, please?"],"audio":null,"reviewed":false},
+  {"id":"travel-004","level":2,"ko":"체크인하고 싶어요.","en":"I'd like to check in.","alt":["I'm here to check in."],"audio":null,"reviewed":false},
+  {"id":"travel-005","level":2,"ko":"공항까지 얼마나 걸려요?","en":"How long does it take to get to the airport?","alt":["How long is the ride to the airport?"],"audio":null,"reviewed":false},
+  {"id":"travel-006","level":2,"ko":"여기서 사진 찍어도 돼요?","en":"Can I take pictures here?","alt":["Is it okay to take pictures here?"],"audio":null,"reviewed":false},
+  {"id":"travel-007","level":3,"ko":"창가 자리로 예약했어요.","en":"I booked a window seat.","alt":["I reserved a window seat."],"audio":null,"reviewed":false},
+  {"id":"travel-008","level":3,"ko":"일본에 가 본 적 있어요?","en":"Have you ever been to Japan?","alt":["Have you been to Japan before?"],"audio":null,"reviewed":false},
+  {"id":"travel-009","level":3,"ko":"우리는 내일 아침 일찍 출발할 거예요.","en":"We're leaving early tomorrow morning.","alt":["We're going to head out early tomorrow morning."],"audio":null,"reviewed":false},
+  {"id":"travel-010","level":4,"ko":"비행기가 연착돼서 환승편을 놓쳤어요.","en":"My flight was delayed, so I missed my connection.","alt":["I missed my connecting flight because of a delay."],"audio":null,"reviewed":false},
+  {"id":"travel-011","level":4,"ko":"체크아웃한 후에 짐을 맡길 수 있을까요?","en":"Could I leave my luggage here after I check out?","alt":["Could you hold my bags after I check out?"],"audio":null,"reviewed":false},
+  {"id":"travel-012","level":4,"ko":"길을 잃었는데 역까지 가는 길 좀 알려 주시겠어요?","en":"I'm lost. Could you tell me how to get to the station?","alt":["I think I'm lost. Could you point me to the station?"],"audio":null,"reviewed":false},
+  {"id":"travel-013","level":5,"ko":"현지인들이 자주 가는 곳을 추천해 주실 수 있나요?","en":"Could you recommend a place where the locals go?","alt":["Are there any local favorites you'd recommend?"],"audio":null,"reviewed":false},
+  {"id":"travel-014","level":5,"ko":"계획 없이 돌아다니는 게 여행의 묘미죠.","en":"Half the fun of traveling is wandering around without a plan.","alt":["Wandering around without a plan is the best part of traveling."],"audio":null,"reviewed":false},
+  {"id":"travel-015","level":5,"ko":"성수기라 그런지 어디를 가나 사람이 많네요.","en":"It's packed everywhere, probably because it's peak season.","alt":["Everywhere we go is crowded. It must be peak season."],"audio":null,"reviewed":false}
+]

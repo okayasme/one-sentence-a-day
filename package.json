@@ -1,0 +1,14 @@
+{
+  "name": "one-sentence-a-day",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "한국어를 보고 영어 문장을 스스로 떠올려 말하는 연습 앱",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test 'test/*.test.js'",
+    "check": "node tools/check-content.mjs",
+    "sync-audio": "node tools/sync-audio.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
