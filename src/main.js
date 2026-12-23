@@ -119,4 +119,6 @@ async function start() {
 start();
 
 const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
-if ('serviceWorker' in navigator && !isLocal) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && !isLocal) {
+  navigator.serviceWorker.register('sw.js').catch(() => {}); // 막혀 있으면 오프라인 기능 없이 쓴다.
+}
