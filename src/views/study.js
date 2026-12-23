@@ -66,7 +66,7 @@ export function createStudy(ctx, session) {
   const audioButtons = (s) => {
     if (!s.audio || player.state === 'error') {
       return `<button class="secondary" disabled>${icon('play')}발음 듣기</button>
-        <p class="audio-note">${s.audio ? '음성 파일을 열지 못했어요.' : '원어민 녹음을 준비하고 있어요.'}</p>`;
+        <p class="audio-note">${s.audio ? '음성 파일을 열지 못했어요.' : '발음 음성을 준비하고 있어요.'}</p>`;
     }
     const playing = player.state === 'playing';
     const label = playing ? '일시정지' : player.state === 'paused' ? '이어 듣기' : '발음 듣기';

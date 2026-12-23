@@ -3,7 +3,7 @@
 > 오늘도 한 문장씩, 영어와 가까워지기.
 
 한국어 문장을 보고 영어를 스스로 떠올려 소리 내어 말하는 연습 앱입니다.
-AI 기능, 서버, 설치할 패키지가 없습니다. 문장은 `data/`에서, 음성은 `audio/`의 녹음 파일에서만 가져옵니다.
+앱 안에 AI 기능이 없고, 설치할 패키지도 없습니다. 문장은 `data/`에서, 음성은 `audio/`에 미리 만들어 둔 파일에서만 가져옵니다.
 
 웹에서 쓰기: https://okayasme.github.io/one-sentence-a-day/
 
@@ -34,7 +34,26 @@ node tools/serve.mjs
 node tools/check-content.mjs
 ```
 
-## 원어민 음성 추가
+## 음성 추가
+
+### 일레븐랩스로 만들기
+
+프로젝트 폴더의 `.env.local`에 키와 목소리 ID를 넣습니다. 이 파일은 GitHub에 올라가지 않습니다.
+
+```
+ELEVENLABS_API_KEY=
+ELEVENLABS_VOICE_ID=
+```
+
+```bash
+node tools/make-audio.mjs                    # 만들 개수와 글자 수만 확인 (과금 없음)
+node tools/make-audio.mjs --make --limit 3   # 3개만 시험
+node tools/make-audio.mjs --make             # 검수 완료(reviewed: true) 문장 모두
+```
+
+검수 전 문장까지 만들려면 `--all`을 붙입니다. 이미 만든 음성은 건너뛰고, 영어 문장이 바뀐 것만 다시 만듭니다.
+
+### 직접 녹음한 파일 쓰기
 
 녹음 파일을 `audio/daily-001.mp3`처럼 문장 ID로 저장하고 실행합니다. (mp3, m4a, wav)
 

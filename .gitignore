@@ -3,3 +3,7 @@
 node_modules/
 *.log
 .claude/settings.local.json
+
+# 비밀 키. 절대 올리지 않는다.
+.env
+.env.*
